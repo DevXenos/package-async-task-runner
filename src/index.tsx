@@ -5,6 +5,8 @@ export default class TaskRunner<T = any> {
 
 	public addTask = (callback: () => Promise<T>) => {
 		this.tasks.push({ run: callback });
+
+		return this;
 	};
 
 	public getTaskCount = () => this.tasks.length;
